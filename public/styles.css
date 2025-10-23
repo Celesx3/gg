@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: #111; background:#f6f7f8; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 980px; margin: 0 auto; padding: 16px; }
+.nav { position: sticky; top:0; background:#fff; border-bottom:1px solid #eee; }
+.brand { font-weight: 800; }
+.nav .btn { margin-left: 8px; }
+main { padding-top: 8px; }
+.page-title { margin: 0 0 8px; }
+.filters { margin-bottom: 12px; }
+.card { background:#fff; border:1px solid #e6e6e6; border-radius: 12px; padding: 16px; margin: 12px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card.listing { display:block; }
+.row { display:flex; gap:12px; align-items:center; }
+.row.between { justify-content: space-between; }
+.grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+label { display:flex; flex-direction:column; font-size: 14px; gap:6px; }
+label.full { grid-column: 1 / -1; }
+input, select, textarea { padding:10px; border:1px solid #ddd; border-radius:8px; font-size: 14px; }
+.btn { background:#1a7f37; color:#fff; border:none; border-radius:8px; padding:10px 14px; cursor:pointer; }
+.btn.secondary { background:#e9eef3; color:#0f172a; border:none; border-radius:8px; padding:10px 14px; cursor:pointer; }
+.btn.small { padding:6px 10px; font-size: 13px; }
+.btn.danger { background:#b42318; }
+.muted { color:#667085; }
+.meta { margin: 6px 0 0 4px; color:#475467; }
+.chip { font-size:12px; background:#eef6ff; color:#175cd3; padding:4px 8px; border-radius:999px; }
+.footer { border-top:1px solid #eee; background:#fff; margin-top: 24px; }
+@media (max-width:640px){ .grid{ grid-template-columns: 1fr; } }
+/* Fix uneven button height between filter and publish buttons */
+.filters .btn {
+  padding: 10px 14px;
+  line-height: 1.2;
+  height: 40px;
+}
+
+.filters .btn.secondary {
+  background: #f0f2f5;
+  color: #0f172a;
+  border: 1px solid #d0d5dd;
+  font-weight: 500;
+}
+.filters .btn,
+.filters .btn.secondary {
+  min-width: 110px;
+}

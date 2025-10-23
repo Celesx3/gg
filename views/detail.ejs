@@ -1,0 +1,40 @@
+<%- include('partials/header', { title: item.org_name }) %>
+<div class="container">
+  <a href="/" class="link">&larr; Нийтлэхрүү буцах</a>
+  <div class="card">
+    <div class="row between">
+      <h1 class="page-title"><%= item.org_name %></h1>
+      <span class="chip"><%= item.waste_type %></span>
+    </div>
+    <p><strong>Хэмжээ:</strong> <%= item.quantity_kg %> kg</p>
+    <p><strong>Давтамж:</strong> <%= item.frequency %></p>
+    <% if (item.pickup_window) { %><p><strong>Цагийн хуваарь:</strong> <%= item.pickup_window %></p><% } %>
+    <p><strong>Байршил:</strong> <%= item.city %> <%= item.district ? ('/ ' + item.district) : '' %></p>
+    <% if (item.address) { %><p><strong>Хаяг:</strong> <%= item.address %></p><% } %>
+    <hr/>
+    <h3>Холбоо барих</h3>
+    <ul>
+      <% if (item.contact_name) { %><li><%= item.contact_name %></li><% } %>
+      <% if (item.contact_email) { %><li><a href="mailto:<%= item.contact_email %>"><%= item.contact_email %></a></li><% } %>
+      <% if (item.contact_phone) { %><li><a href="tel:<%= item.contact_phone %>"><%= item.contact_phone %></a></li><% } %>
+    </ul>
+    <% if (item.extra_json) { %>
+    <h3>Нэмэлт талбарууд</h3>
+    <ul>
+      <% try { const ex = JSON.parse(item.extra_json); for (const k in ex) { if (ex[k]) { %>
+        <li><strong><%= k %>:</strong> <%= ex[k] %></li>
+      <% } } } catch(e){} %>
+    </ul>
+    <% } %>
+
+    <% if (item.notes) { %><p><strong>Тэмдэглэл:</strong> <%= item.notes %></p><% } %>
+    <details>
+      <summary>Admin: Delete</summary>
+      <form method="POST" action="/listings/<%= item.id %>/delete">
+        <input name="key" placeholder="ADMIN_KEY"/>
+        <button class="btn danger" type="submit">Delete Listing</button>
+      </form>
+    </details>
+  </div>
+</div>
+<%- include('partials/footer') %>

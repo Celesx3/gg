@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: 'Waste-to-Soil Listings' }) %>
+<div class="container">
+  <h1 class="page-title">Waste-to-Soil Listings</h1>
+  <form method="GET" class="filters card">
+    <div class="grid">
+      <label>Хайх <input name="q" value="<%= filters.q || '' %>" placeholder="" /></label>
+      <label>Хаягдлын төрөл
+        <input list="wt" name="waste_type" value="<%= filters.waste_type || '' %>"/>
+        <datalist id="wt">
+          <% WASTE_TYPES.forEach(w => { %>
+            <option value="<%= w %>"></option>
+          <% }) %>
+        </datalist>
+      </label>
+      <label>Хот
+        <select name="city">
+          <option value=""></option>
+          <% CITIES.forEach(c => { %>
+            <option value="<%= c.city %>" <%= filters.city === c.city ? 'selected' : '' %>><%= c.city %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Дүүрэг *
+        <select name="Дүүрэг">
+          <option>Сүхбаатар</option>
+          <option>Баянгол</option>
+          <option>Хан-Уул</option>
+          <option>Чингэлтэй</option>
+          <option>Сонгинохайрхан</option>
+          <option>Багануур</option>
+          <option>Налайх</option>
+          <option>Баянзүрх</option>
+          <option>Багахангай</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn">Шүүлт хийх</button>
+    <a href="/post" class="btn secondary">+ Нийтлэх</a>
+  </form>
+
+  <p class="meta"><strong><%= meta.total %></strong> results</p>
+
+  <div class="cards">
+    <% listings.forEach(item => { %>
+      <a class="card listing" href="/listings/<%= item.id %>">
+        <div class="row between">
+          <h3><%= item.org_name %></h3>
+          <span class="chip"><%= item.waste_type %></span>
+        </div>
+        <p><strong><%= item.quantity_kg %> kg</strong> • <%= item.frequency %> • <%= item.city %> / <%= item.district || '' %></p>
+        <p class="muted"><%= item.notes || '' %></p>
+      </a>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/footer') %>

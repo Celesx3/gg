@@ -1,0 +1,62 @@
+<%- include('partials/header', { title: 'Post Food-Waste Listing' }) %>
+<div class="container">
+  <h1 class="page-title">Post a Food-Waste Listing</h1>
+  <form method="POST" action="/post" class="card">
+    <div class="grid">
+      <label>Байгууллагын нэр* <input required name="org_name" /></label>
+      <label>Байгууллагын төрөл*
+        <select name="org_type">
+          <option>Ресторан</option>
+          <option>Кафе</option>
+          <option>Гуанз</option>
+          <option>Нарийн боов</option>
+          <option>Бусад</option>
+        </select>
+      </label>
+      <label>Хаягдлын төрөл*
+        <input list="wt" name="waste_type" required placeholder="e.g., Хүнсний ногооны хаягдал" />
+        <datalist id="wt">
+          <% WASTE_TYPES.forEach(w => { %>
+            <option value="<%= w %>"></option>
+          <% }) %>
+        </datalist>
+      </label>
+      <label>Хэмжээ (kg)* <input required type="number" step="0.1" name="quantity_kg" /></label>
+      <label>Давтамж*
+        <select name="frequency">
+          <option>Өдөр бүр</option>
+          <option>2-3/долоо хоног</option>
+          <option>Долоо хоногт нэг удаа</option>
+          <option>Тодорхой бус</option>
+        </select>
+      </label>
+      <label>Цагийн хуваарь* <input name="pickup_window" placeholder="e.g., 09:00-11:00" /></label>
+      <label>Хот* <select name="city" required id="city-select">
+          <% CITIES.forEach(c => { %>
+            <option value="<%= c.city %>"><%= c.city %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Дүүрэг *
+        <select name="Дүүрэг">
+          <option>Сүхбаатар</option>
+          <option>Баянгол</option>
+          <option>Хан-Уул</option>
+          <option>Чингэлтэй</option>
+          <option>Сонгинохайрхан</option>
+          <option>Багануур</option>
+          <option>Налайх</option>
+          <option>Баянзүрх</option>
+          <option>Багахангай</option>
+        </select>
+      </label>
+      <label>Хаяг* <input name="address" placeholder="Гудамж, барилга, гэх мэт." /></label>
+      <label>Холбогдох нэр* <input name="contact_name" /></label>
+      <label>Холбогдох и-мэйл* <input type="email" name="contact_email" /></label>
+      <label>Холбогдох утас* <input name="contact_phone" /></label>
+      <label class="full">Тэмдэглэл <textarea name="notes" rows="4" placeholder="Хаягдлын тайлбар, сав баглаа боодол гэх мэт."></textarea></label>
+    </div>
+    <button class="btn">Нийтлэх</button>
+  </form>
+</div>
+<%- include('partials/footer') %>
